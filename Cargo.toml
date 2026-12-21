@@ -1,0 +1,18 @@
+[package]
+name = "atto-studio-memory"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"
