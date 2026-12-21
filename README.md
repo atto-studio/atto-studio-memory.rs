@@ -2,7 +2,7 @@
 
 Persistent agent memory for [Atto Studio](https://github.com/atto-studio).
 
-> Status: local hardened scaffold of workspace-scoped persistent memory, verified against bundled SQLite in tests. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of workspace-scoped persistent memory, verified against bundled SQLite in tests. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -35,14 +35,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (11 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699897811 passed for revision `fb8fa3b056e6247a38a6fd61ad55e32d00cbabba`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Backups, snapshots and copies made before deletion are not erased by this crate.
 - No embedding generation, semantic search or authorization policy is implemented; authorization stays with the caller.
-- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
 
 
 ## Scope and ownership
