@@ -1,0 +1,32 @@
+// Illustrative sketch for atto-studio-memory.rs: how a memory record
+// could look in Atto. Design goal, not yet executable.
+
+define pub module memory as
+
+  define enum MemoryKind as
+    Fact
+    Preference
+    Procedure
+  end
+
+  // A memory record: typed content, a kind, and a strength used by
+  // future retention policy.
+  define class MemoryRecord as
+    MemoryKind kind: MemoryKind.Fact
+    string content: ""
+    int strength: 1
+  end
+
+  pub fnc worth_keeping(MemoryRecord record) -> bool ::
+    return record.strength > 0
+  end
+
+  pub fnc recall_label(MemoryKind kind) -> string ::
+    return match kind over
+      MemoryKind.Fact       -> "fact"
+      MemoryKind.Preference -> "preference"
+      MemoryKind.Procedure  -> "procedure"
+    end
+  end
+
+end
